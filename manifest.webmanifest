@@ -1,0 +1,13 @@
+{
+  "name": "Instagram Freedom",
+  "short_name": "Freedom",
+  "description": "Your Instagram. Your rules. A private control center for your interface.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16132a",
+  "theme_color": "#16132a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Instagram Freedom</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root,[data-theme=light]{--bg:#fff;--sf:#efefef;--tx:#262626;--mu:#737373;--ln:#dbdbdb;--ac:#0095f6;color-scheme:light}
+[data-theme=dark]{--bg:#000;--sf:#262626;--tx:#fafafa;--mu:#a8a8a8;--ln:#363636;--ac:#0095f6;color-scheme:dark}
+[data-theme=dusk]{--bg:#16132a;--sf:#211d3b;--tx:#f1edff;--mu:#9d95c4;--ln:#342e57;--ac:#ff6f91;color-scheme:dark}
+[data-theme=sorbet]{--bg:#fff5f9;--sf:#fde0ec;--tx:#3a1026;--mu:#9a5d78;--ln:#f6cfdf;--ac:#d6336c;color-scheme:light}
+[data-theme=lagoon]{--bg:#eef8f6;--sf:#d8eeea;--tx:#0c2b30;--mu:#4f7b80;--ln:#c4dfdc;--ac:#0b8a82;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+/* Vertical-only scrolling: no sideways drift, bounce or pan */
+html{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+body{margin:0;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;background:var(--bg);color:var(--tx);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block}
+svg.f{fill:currentColor;stroke:none}
+#app{max-width:470px;margin:0 auto;min-height:100vh;padding-bottom:calc(60px + env(safe-area-inset-bottom));border-inline:1px solid var(--ln)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--ln)}
+.logo{margin-right:auto;font:700 28px "Snell Roundhand","Segoe Script","Brush Script MT",cursive;letter-spacing:.5px}
+.top button{padding:6px}
+.stories{display:flex;justify-content:space-between;padding:12px 14px;overflow:hidden;cursor:pointer}
+.st{width:62px;text-align:center;font-size:11px}
+.st i{display:block;width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);margin-bottom:4px}
+.st i::after{content:"";display:block;height:100%;border-radius:50%;background:var(--sf);border:3px solid var(--bg)}
+.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post{padding-bottom:6px}
+.ph{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);flex:none}
+.ph b{font-weight:600}
+.fl{margin-left:6px;color:var(--ac);font-weight:700}
+.art{aspect-ratio:1;background:linear-gradient(135deg,#fd5949,#d6249f 55%,#285aeb);position:relative;overflow:hidden}
+.art::before{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:#fff3;right:-8%;top:-8%}
+.art::after{content:"";position:absolute;width:70%;height:22%;border-radius:40px;background:#0003;left:10%;bottom:14%;transform:rotate(-12deg)}
+.acts{display:flex;gap:14px;padding:10px 14px 4px}.acts button{padding:2px}
+.acts .sp{margin-left:auto}
+.liked svg{fill:#ed4956;stroke:#ed4956}
+.post p{margin:2px 14px}.post .mu{color:var(--mu)}
+.sug{margin:8px 14px;padding:12px;border:1px solid var(--ln);border-radius:10px;font-weight:600}
+.sug .r{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:400}
+.end{text-align:center;color:var(--mu);padding:26px}
+.bot{position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:470px;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--ln);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bot button{padding:4px 14px}
+body.edit [data-c]{outline:2px dashed var(--ac);outline-offset:2px;cursor:crosshair}
+.ghosted{opacity:.35}
+#editbar{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));margin:0 auto;max-width:440px;z-index:6;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#editbar button{background:var(--ac);color:#fff;border-radius:8px;padding:6px 14px;font-weight:600}
+#settings{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overflow-x:hidden}
+#settings .in{max-width:470px;margin:0 auto}
+.hd{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid var(--ln);font-weight:600;font-size:16px}
+h3{margin:0;padding:18px 16px 8px;font-size:14px}
+.lr{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.lr:hover{background:var(--sf)}
+.lr small,.nt,.rw small{display:block;color:var(--mu);font-size:12px}
+.nt{padding:0 16px 8px}
+.rw{padding:10px 16px;border-bottom:1px solid var(--ln)}.rw b{font-weight:600}.rw small{margin:1px 0 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:8px;background:var(--sf);font-weight:600;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ac);color:#fff}
+.ck{display:flex;gap:8px;align-items:center;padding:4px 0;color:var(--mu);font-size:13px}
+.chip{font-size:11px;border:1px solid var(--ln);border-radius:99px;padding:1px 8px;color:var(--mu);margin-left:6px;font-weight:400}
+.sw{display:flex;width:64px;height:22px;border-radius:6px;overflow:hidden;flex:none;border:1px solid var(--ln)}.sw i{flex:1}
+.danger{color:#ed4956}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--tx);padding:22px;width:min(88vw,330px);text-align:center}
+dialog::backdrop{background:#0009}
+dialog h3{padding:0 0 6px;font-size:16px}dialog p{margin:0 0 16px;color:var(--mu)}
+dialog .seg{justify-content:center}
+.btn{background:var(--ac)!important;color:#fff!important}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <span class="logo">Freedom</span>
+    <button data-c="notif" aria-label="Notifications" id="i-notif"></button>
+    <button data-c="dm" aria-label="Messages" id="i-dm"></button>
+    <button id="gear" aria-label="Settings"></button>
+  </header>
+  <main id="feed"></main>
+  <nav class="bot">
+    <button aria-label="Home" id="n-home"></button>
+    <button data-c="search" aria-label="Search" id="n-search"></button>
+    <button data-c="reels" aria-label="Reels" id="n-reels"></button>
+    <button data-c="explore" aria-label="Explore" id="n-explore"></button>
+    <button aria-label="Profile" id="n-user"></button>
+  </nav>
+</div>
+<div id="editbar" hidden><span>Tap an outlined part to set its rule</span><button id="editDone">Done</button></div>
+
+<section id="settings" hidden role="dialog" aria-label="Settings">
+  <div class="in"><div class="hd"><button id="back" aria-label="Back">←</button>Freedom settings</div><div id="sb"></div></div>
+</section>
+
+<dialog id="sheet"><h3 id="shT"></h3><p id="shD"></p><div id="shO" class="seg"></div><div style="margin-top:16px"><button class="seg btn" id="shX" style="padding:8px 22px;border-radius:8px;font-weight:600">Done</button></div></dialog>
+<dialog id="ask"><h3 id="aT"></h3><p id="aP">Nothing has happened yet.</p><div class="seg"><button id="aNo">Cancel</button><button id="aYes" class="btn">Continue</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const K='igf.pwa.v2';
+const COMP=[['reels','Reels',['hide','confirm','allow']],['stories','Stories',['hide','confirm','allow']],['dm','Messages',['hide','confirm','allow']],['notif','Notifications',['disable','allow']],['like','Like button',['hide','confirm','block','allow']],['comments','Comments',['hide','confirm','allow']],['explore','Explore',['hide','confirm','allow']],['suggested','Suggested posts',['hide','allow']],['search','Search',['hide','allow']],['activity','Activity status',['ghost','normal']],['infinite','Infinite scrolling',['disable','allow']],['follow','Follow button',['confirm','allow']],['share','Share button',['hide','confirm','allow']]];
+const N=Object.fromEntries(COMP.map(c=>[c[0],c[1]])),O=Object.fromEntries(COMP.map(c=>[c[0],c[2]]));
+const DEF=()=>Object.fromEntries(COMP.map(c=>[c[0],c[2][c[2].length-1]]));
+const DESC={hide:'Removed from your interface.',confirm:'Asks before it happens.',allow:'Works as normal.',block:'Taps do nothing.',disable:'Turned off.',ghost:'Hides your status here. Also switch it off in Instagram’s own settings.',normal:'Works as normal.'};
+const L=m=>m==='ghost'?'Ghost mode':m[0].toUpperCase()+m.slice(1);
+const P={chat:{n:'Chat Mode',d:'Messages on. Stories, Reels and Explore hidden.',r:{reels:'hide',stories:'hide',explore:'hide',suggested:'hide',infinite:'disable'}},ent:{n:'Entertainment',d:'Reels on. Messages and Stories hidden.',r:{dm:'hide',stories:'hide',notif:'disable',suggested:'hide'}},min:{n:'Minimal',d:'Feed only. Every action asks first.',r:{reels:'hide',stories:'hide',dm:'hide',notif:'disable',explore:'hide',suggested:'hide',search:'hide',infinite:'disable',like:'confirm',follow:'confirm',share:'confirm',activity:'ghost'}}};
+const TH={auto:['Match device'],light:['Light','#ffffff','#efefef','#0095f6'],dark:['Dark','#000000','#262626','#0095f6'],dusk:['Dusk','#16132a','#211d3b','#ff6f91'],sorbet:['Sorbet','#fff5f9','#fde0ec','#d6336c'],lagoon:['Lagoon','#eef8f6','#d8eeea','#0b8a82']};
+let S={rules:DEF(),theme:'auto',profile:'mine',mine:DEF(),noNotif:false,readOff:false,done:{}},editing=false;
+const clean=r=>{const d=DEF();for(const k in d)if(r&&O[k].includes(r[k]))d[k]=r[k];return d};
+try{const j=JSON.parse(localStorage.getItem(K)||'null');if(j){S={...S,...j};S.rules=clean(S.rules);S.mine=clean(S.mine);if(!TH[S.theme])S.theme='auto'}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+const IC={heart:'M12 20.5C5 15.6 3 12.2 3 9.2 3 6.7 4.9 5 7.1 5c1.9 0 3.7 1.2 4.9 3 1.2-1.8 3-3 4.9-3C19.1 5 21 6.7 21 9.2c0 3-2 6.4-9 11.3z',chat:'M4 5h16v11H9l-5 4z',send:'M3 11l18-8-8 18-2-8z',home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',compass:'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9l-2 5-5 2 2-5z',play:'M6 4l14 8-14 8z',bell:'M12 3a6 6 0 00-6 6v4l-2 3h16l-2-3V9a6 6 0 00-6-6zM10 18a2 2 0 004 0',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',save:'M6 3h12v18l-6-5-6 5z',gear:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z'};
+const ic=n=>`<svg viewBox="0 0 24 24" ${n==='gear'?'class="f"':''} aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+Object.entries({'i-notif':'heart','i-dm':'send',gear:'gear','n-home':'home','n-search':'search','n-reels':'play','n-explore':'compass','n-user':'user'}).forEach(([i,n])=>$('#'+i).innerHTML=ic(n));
+
+const NM=['mira.codes','sol_in_motion','the.tiny.kitchen','northbound','paperplanes'],CP=['Golden hour, no filters.','New desk, same chaos.','Sunday bake, shared.','Found this trail by accident.','Folded 100 of these today.'];
+const post=i=>`<article class="post${i>2?' more':''}"><div class="ph"><span class="av" style="filter:hue-rotate(${i*50}deg)"></span><b>${NM[i]}</b><button class="fl" data-c="follow">Follow</button></div><div class="art" style="filter:hue-rotate(${i*50}deg)"></div><div class="acts"><button data-c="like" aria-label="Like">${ic('heart')}</button><button data-c="comments" aria-label="Comments">${ic('chat')}</button><button data-c="share" aria-label="Share">${ic('send')}</button><span class="sp">${ic('save')}</span></div><p><b>${120+i*37} likes</b></p><p><b>${NM[i]}</b> ${CP[i]}</p><p><button class="mu" data-c="comments">View all ${8+i*3} comments</button></p></article>`;
+$('#feed').innerHTML=`<div class="stories" data-c="stories">${['you','ana','leo','kai','zoe'].map(n=>`<div class="st"><i></i><span>${n}</span></div>`).join('')}</div>${post(0)}${post(1)}<div class="sug" data-c="suggested">Suggested for you<div class="r"><span class="av"></span><span>sample.account</span><button class="fl" data-c="follow">Follow</button></div></div>${post(2)}${post(3)}${post(4)}<div class="end more" id="load">Loading more…</div><div class="end" id="end">You’re all caught up.</div>`;
+
+function applyPhone(){
+ const th=S.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):S.theme;
+ document.documentElement.dataset.theme=th;
+ $$('[data-c]').forEach(el=>{const id=el.dataset.c,m=S.rules[id],off=m==='hide'||m==='disable';el.hidden=off&&!editing;el.classList.toggle('ghosted',off&&editing)});
+ const inf=S.rules.infinite==='disable';$$('.more').forEach(e=>e.hidden=inf);$('#end').hidden=!inf;
+}
+function setRule(id,m){S.rules[id]=m;S.profile='mine';S.mine={...S.rules};save();render()}
+function render(){applyPhone();if(!$('#settings').hidden)sbody()}
+const seg=id=>O[id].map(m=>`<button data-id="${id}" data-m="${m}" aria-pressed="${S.rules[id]===m}">${L(m)}</button>`).join('');
+
+function sbody(){
+ const R=S.rules,dmOff=R.dm==='hide'||S.noNotif,sc=$('#settings').scrollTop;
+ const prof=Object.entries({...P,mine:{n:'My Interface',d:'Your own setup, every rule individual.'}}).map(([k,v])=>`<button class="lr" data-p="${k}"><span>${v.n}<small>${v.d}</small></span><span>${S.profile===k?'✓':''}</span></button>`).join('');
+ const rows=COMP.map(c=>`<div class="rw"><b>${c[1]}</b><small>${DESC[R[c[0]]]}</small><div class="seg">${seg(c[0])}</div></div>`).join('');
+ const todo=[{k:'act',t:'Hide activity status',tag:'Supported natively',on:R.activity==='ghost',h:'Turn it off in Instagram’s own settings.'},{k:'read',t:'Turn off read receipts',tag:'Supported natively',on:S.readOff,sw:'readOff',h:'Use Instagram’s own read-receipt setting. Nothing on a page can stop a message being marked as seen.'},{k:'type',t:'Hide typing indicators',tag:'Not guaranteed',on:false,info:1,h:'Instagram has no reliable control for this, so Freedom doesn’t promise it.'},{k:'dmn',t:'Silence message notifications',tag:dmOff?'Needed: messages hidden':'Through settings',on:dmOff,h:'Turn message notifications off in Instagram’s notification settings.'},{k:'push',t:'No Notifications (master)',tag:'Where settings permit',on:S.noNotif,sw:'noNotif',h:'Turn off Instagram’s push categories, then switch off Instagram in your device’s notification settings.'}];
+ const priv=todo.map(x=>`<div class="rw"><b>${x.t}</b><span class="chip">${x.tag}</span>${x.sw?`<label class="ck"><input type="checkbox" data-sw="${x.sw}" ${S[x.sw]?'checked':''}> Turn this on</label>`:''}${x.on||x.info?`<small>${x.h}</small>`:''}${x.on&&!x.info?`<label class="ck"><input type="checkbox" data-dn="${x.k}" ${S.done[x.k]?'checked':''}> I’ve done this in Instagram</label>`:''}</div>`).join('');
+ const th=Object.entries(TH).map(([k,v])=>`<button class="lr" data-th="${k}"><span>${v[0]}</span><span style="display:flex;gap:10px;align-items:center">${v[1]?`<span class="sw">${v.slice(1).map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${S.theme===k?'✓':''}</span></button>`).join('');
+ $('#sb').innerHTML=`<p class="nt" style="padding-top:12px">This is the preview app. To change the real instagram.com, install the Freedom extension, which uses these same rules.</p>
+<button class="lr" data-act="edit"><span>Tap to edit<small>Select any part of the feed and choose its rule.</small></span><span>›</span></button>
+<h3>Profiles</h3>${prof}<h3>Interface</h3>${rows}<h3>Ghost mode and notifications</h3><p class="nt">Freedom can’t change Instagram’s settings. This checklist shows which real settings to switch.</p>${priv}<h3>Theme</h3>${th}
+<h3>Your data</h3><p class="nt">Stays in this browser. No account, no tracking, no network requests.</p>
+<button class="lr" data-act="exp">Export setup</button><button class="lr" data-act="imp">Import setup</button><input type="file" id="imp" accept="application/json" hidden><button class="lr danger" data-act="erase">Erase everything</button>`;
+ $('#settings').scrollTop=sc;
+}
+$('#sb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.id)setRule(d.id,d.m);
+ else if(d.p){S.profile=d.p;S.rules=d.p==='mine'?{...S.mine}:clean({...DEF(),...P[d.p].r});save();render()}
+ else if(d.th){S.theme=d.th;save();render()}
+ else if(d.act==='edit'){$('#settings').hidden=true;editing=true;document.body.classList.add('edit');$('#editbar').hidden=false;applyPhone()}
+ else if(d.act==='exp'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'instagram-freedom',v:2,rules:S.rules,theme:S.theme},null,2)],{type:'application/json'}));a.download='freedom-config.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ else if(d.act==='imp')$('#imp').click();
+ else if(d.act==='erase')ask('Erase everything?',async()=>{try{localStorage.removeItem(K);for(const k of await caches.keys())await caches.delete(k);for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(x){}location.reload()},'This clears settings and the offline copy on this device.')});
+$('#sb').addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='imp'){try{const j=JSON.parse(await t.files[0].text());if(j.app!=='instagram-freedom')throw 0;S.rules=clean(j.rules);if(TH[j.theme])S.theme=j.theme;S.profile='mine';S.mine={...S.rules};save();render();toast('Setup imported')}catch(x){toast('That file isn’t a Freedom setup')}return}
+ if(t.dataset.sw){S[t.dataset.sw]=t.checked;if(t.dataset.sw==='noNotif'&&t.checked)S.rules.notif='disable'}
+ if(t.dataset.dn)S.done[t.dataset.dn]=t.checked;save();render()});
+$('#gear').onclick=()=>{$('#settings').hidden=false;sbody()};
+$('#back').onclick=()=>$('#settings').hidden=true;
+$('#editDone').onclick=()=>{editing=false;document.body.classList.remove('edit');$('#editbar').hidden=true;applyPhone()};
+
+/* feed interaction: sample only, nothing real is sent anywhere */
+$('#app').addEventListener('click',e=>{const el=e.target.closest('[data-c]');if(!el)return;e.preventDefault();const id=el.dataset.c;if(editing)return sheet(id);
+ const m=S.rules[id];if(m==='block')return toast(`${N[id]} is blocked`);
+ if(m==='confirm')return ask(id==='follow'?'Follow this account?':id==='like'?'Like this post?':`Open ${N[id]}?`,()=>go(id,el));go(id,el)});
+function go(id,el){if(id==='like'){el.classList.toggle('liked');return}if(id==='follow'){el.textContent=el.textContent==='Follow'?'Following':'Follow';return}toast(`Demo: ${N[id]} would open`)}
+function sheet(id){$('#shT').textContent=N[id];const d=()=>{$('#shD').textContent=DESC[S.rules[id]];$('#shO').innerHTML=seg(id)};d();$('#shO').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){setRule(id,b.dataset.m);d()}};$('#sheet').showModal()}
+$('#shX').onclick=()=>$('#sheet').close();
+function ask(t,yes,p){$('#aT').textContent=t;$('#aP').textContent=p||'Nothing has happened yet.';const d=$('#ask');d.showModal();$('#aYes').onclick=()=>{d.close();yes()};$('#aNo').onclick=()=>d.close()}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyPhone);
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
